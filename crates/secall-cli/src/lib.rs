@@ -9,7 +9,7 @@ use std::collections::BTreeSet;
 use std::io::Read;
 use std::sync::Arc;
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 use secall_core::{
     AllowPolicy, AppContext, CredentialAction, Fingerprint, Locator, RotationPolicy, SecretId,
@@ -139,11 +139,14 @@ pub async fn main_entry(ctx: Arc<AppContext>) -> Result<()> {
             let health = ctx.registry.health().await;
             let count = ctx.index.len()?;
             let due = ctx.index.rotation_due()?;
-            println!("{}", serde_json::to_string_pretty(&serde_json::json!({
-                "backends": health,
-                "entries": count,
-                "rotation_due": due,
-            }))?);
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&serde_json::json!({
+                    "backends": health,
+                    "entries": count,
+                    "rotation_due": due,
+                }))?
+            );
             Ok(())
         }
         Command::Audit { since } => {
@@ -228,9 +231,7 @@ async fn add(ctx: &Arc<AppContext>, opt: AddOptions) -> Result<()> {
             std::io::stdin()
                 .read_to_string(&mut buffer)
                 .context("failed to read value from stdin")?;
-            let value = Zeroizing::new(
-                buffer.trim_end_matches(['\n', '\r']).to_owned(),
-            );
+            let value = Zeroizing::new(buffer.trim_end_matches(['\n', '\r']).to_owned());
             if value.is_empty() {
                 bail!("empty value on stdin");
             }

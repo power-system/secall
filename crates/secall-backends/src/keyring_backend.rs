@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use rand::RngCore;
+use rand::TryRng;
 use secall_core::backend::traits::{Capabilities, SecretBackend};
 use secall_core::{Fingerprint, Locator, PlainSecret, Result};
 use zeroize::Zeroizing;
@@ -78,7 +78,9 @@ impl SecretBackend for KeyringBackend {
     async fn generate(&self, loc: &Locator, len: usize) -> Result<Fingerprint> {
         let len = len.clamp(16, 256);
         let mut bytes = Zeroizing::new(vec![0u8; len]);
-        rand::rngs::OsRng.fill_bytes(bytes.as_mut_slice());
+        rand::rngs::SysRng
+            .try_fill_bytes(bytes.as_mut_slice())
+            .map_err(|err| secall_core::Error::Backend(err.to_string()))?;
 
         let mut value = Zeroizing::new(hex::encode(bytes.as_slice()));
         value.truncate(len);

@@ -1,9 +1,7 @@
 use base64::Engine;
 
 use crate::egress::sink::RawReceipt;
-use crate::{
-    CallRequest, ResponseMode, Result, SecretMeta, UseReceipt,
-};
+use crate::{CallRequest, ResponseMode, Result, SecretMeta, UseReceipt};
 
 /// Short values would match almost anything and cause false positives.
 const MIN_ECHO_LENGTH: usize = 8;
@@ -104,7 +102,7 @@ pub fn redact(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{AllowPolicy, SecretId, SecretKind, Locator, RotationPolicy, Target};
+    use crate::{AllowPolicy, Locator, RotationPolicy, SecretId, SecretKind, Target};
     use std::collections::BTreeSet;
 
     fn meta() -> SecretMeta {

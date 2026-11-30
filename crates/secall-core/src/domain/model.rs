@@ -91,7 +91,9 @@ pub struct SecretRef {
 pub enum SecretKind {
     #[default]
     ApiKey,
-    Login { username_hint: String },
+    Login {
+        username_hint: String,
+    },
     SshKey,
     PrivateKey,
     Totp,
@@ -106,7 +108,9 @@ pub enum CredentialAction {
     #[default]
     Bearer,
     Header(String),
-    BasicAuth { user: String },
+    BasicAuth {
+        user: String,
+    },
     QueryParam(String),
     /// Default-rejected by policy unless explicitly configured.
     BodyField(String),

@@ -7,11 +7,11 @@
 use std::net::SocketAddr;
 use std::sync::Arc;
 
+use axum::Router;
 use axum::extract::Request;
 use axum::http::{StatusCode, header};
 use axum::middleware::{Next, from_fn};
 use axum::response::{IntoResponse, Response};
-use axum::Router;
 use rmcp::transport::streamable_http_server::{
     StreamableHttpServerConfig, StreamableHttpService, session::local::LocalSessionManager,
 };
@@ -34,10 +34,7 @@ async fn origin_guard(request: Request, next: Next) -> Response {
     next.run(request).await
 }
 
-pub async fn serve_http(
-    service: Arc<SecallService>,
-    addr: SocketAddr,
-) -> anyhow::Result<()> {
+pub async fn serve_http(service: Arc<SecallService>, addr: SocketAddr) -> anyhow::Result<()> {
     let factory = {
         let service = service.clone();
         move || Ok(SecallServer::new(service.clone()))

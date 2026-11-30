@@ -121,7 +121,8 @@ fn default_data_dir() -> Result<PathBuf> {
     #[cfg(windows)]
     {
         Ok(PathBuf::from(
-            std::env::var("LOCALAPPDATA").map_err(|e| crate::Error::Io(std::io::Error::other(e)))?,
+            std::env::var("LOCALAPPDATA")
+                .map_err(|e| crate::Error::Io(std::io::Error::other(e)))?,
         )
         .join("secall"))
     }

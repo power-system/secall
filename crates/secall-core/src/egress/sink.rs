@@ -25,12 +25,7 @@ pub struct RawReceipt {
 pub trait EgressSink: Send + Sync {
     fn prepare(&self, req: &CallRequest, policy: &AllowPolicy) -> Result<Pending>;
 
-    fn apply(
-        &self,
-        pending: &mut Pending,
-        plain: &str,
-        action: &CredentialAction,
-    ) -> Result<()>;
+    fn apply(&self, pending: &mut Pending, plain: &str, action: &CredentialAction) -> Result<()>;
 
     async fn send(&self, pending: Pending) -> Result<RawReceipt>;
 }

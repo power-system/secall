@@ -55,8 +55,7 @@ impl Broker {
                 return Err(Error::FingerprintMismatch);
             }
             let plain = secret.expose(&cap);
-            self.sink
-                .apply(&mut pending, plain, &meta.policy.action)?;
+            self.sink.apply(&mut pending, plain, &meta.policy.action)?;
             let raw = self.sink.send(pending).await?;
 
             // Echo detection needs the plaintext for substring comparison.

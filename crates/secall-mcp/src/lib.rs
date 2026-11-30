@@ -7,12 +7,12 @@ use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{CallToolResult, ContentBlock};
 use rmcp::schemars;
 use rmcp::schemars::JsonSchema;
-use rmcp::{tool, tool_router, ErrorData as McpError, ServiceExt};
+use rmcp::{ErrorData as McpError, ServiceExt, tool, tool_router};
 use serde::{Deserialize, Serialize};
 
 use secall_core::{
     AllowPolicy, CallRequest, CredentialAction, Locator, RegisterRequest, ResponseMode,
-    SecretId, SecretKind, SecallService, Target,
+    SecallService, SecretId, SecretKind, Target,
 };
 
 #[cfg(feature = "http")]
@@ -198,7 +198,9 @@ impl SecallServer {
         json_ok(&reference)
     }
 
-    #[tool(description = "Use a stored credential against a pre-approved target. The value is never returned.")]
+    #[tool(
+        description = "Use a stored credential against a pre-approved target. The value is never returned."
+    )]
     async fn secret_call(
         &self,
         Parameters(args): Parameters<CallArgs>,
@@ -227,7 +229,10 @@ impl SecallServer {
         &self,
         Parameters(args): Parameters<AuditArgs>,
     ) -> Result<CallToolResult, McpError> {
-        let events = self.service.audit(args.since.unwrap_or(0)).map_err(to_mcp)?;
+        let events = self
+            .service
+            .audit(args.since.unwrap_or(0))
+            .map_err(to_mcp)?;
         json_ok(&events)
     }
 }

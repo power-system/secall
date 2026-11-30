@@ -8,8 +8,8 @@ use std::sync::Arc;
 use anyhow::Result;
 use secall_backends::default_registry;
 use secall_core::{
-    AppContext, AuditLog, BackendRegistry, Broker, HttpSink, MetaIndex, Paths, SecretsEnv,
-    SecallService, EgressSink,
+    AppContext, AuditLog, BackendRegistry, Broker, EgressSink, HttpSink, MetaIndex, Paths,
+    SecallService, SecretsEnv,
 };
 
 fn main() -> Result<()> {
@@ -17,7 +17,9 @@ fn main() -> Result<()> {
     let secrets_env = Arc::new(SecretsEnv::capture());
 
     // MCP stdio owns stdout; all logs go to stderr.
-    tracing_subscriber::fmt().with_writer(std::io::stderr).init();
+    tracing_subscriber::fmt()
+        .with_writer(std::io::stderr)
+        .init();
 
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -32,8 +34,7 @@ async fn run(secrets_env: Arc<SecretsEnv>) -> Result<()> {
     let index = Arc::new(MetaIndex::open(paths.index.clone())?);
     let audit = Arc::new(AuditLog::open(paths.audit.clone())?);
 
-    let registry: Arc<BackendRegistry> =
-        Arc::new(default_registry(secrets_env.clone()));
+    let registry: Arc<BackendRegistry> = Arc::new(default_registry(secrets_env.clone()));
 
     let sink: Arc<dyn EgressSink> = Arc::new(HttpSink::new()?);
     let broker = Arc::new(Broker::new(
@@ -42,11 +43,7 @@ async fn run(secrets_env: Arc<SecretsEnv>) -> Result<()> {
         sink,
         audit.clone(),
     ));
-    let service = Arc::new(SecallService::new(
-        broker,
-        index.clone(),
-        audit.clone(),
-    ));
+    let service = Arc::new(SecallService::new(broker, index.clone(), audit.clone()));
 
     let ctx = Arc::new(AppContext::new(registry, index, audit, service));
     secall_cli::main_entry(ctx).await

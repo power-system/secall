@@ -38,7 +38,10 @@ impl BackendRegistry {
 
     pub async fn put(&self, meta: &SecretMeta, value: &str) -> Result<Fingerprint> {
         let backend = self.lookup(meta)?;
-        if !backend.capabilities().contains(crate::backend::traits::Capabilities::WRITE) {
+        if !backend
+            .capabilities()
+            .contains(crate::backend::traits::Capabilities::WRITE)
+        {
             return Err(Error::Backend(format!(
                 "backend `{}` is read-only",
                 meta.backend

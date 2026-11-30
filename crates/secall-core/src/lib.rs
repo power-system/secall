@@ -20,7 +20,7 @@ pub use domain::model::{
     AllowPolicy, CallRequest, CredentialAction, Fingerprint, Locator, RegisterRequest,
     ResponseMode, RotationPolicy, SecretId, SecretKind, SecretMeta, SecretRef, Target, UseReceipt,
 };
-pub use domain::plain::{fingerprint, PlainSecret};
+pub use domain::plain::{PlainSecret, fingerprint};
 pub use egress::http::HttpSink;
 pub use egress::sink::EgressSink;
 pub use env::{Paths, SecretsEnv};

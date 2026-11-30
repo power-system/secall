@@ -67,12 +67,7 @@ impl EgressSink for HttpSink {
         })
     }
 
-    fn apply(
-        &self,
-        pending: &mut Pending,
-        plain: &str,
-        action: &CredentialAction,
-    ) -> Result<()> {
+    fn apply(&self, pending: &mut Pending, plain: &str, action: &CredentialAction) -> Result<()> {
         // `HeaderValue::from_str` rejects CR/LF, so header injection is blocked.
         let header_value = |value: String| -> Result<HeaderValue> {
             HeaderValue::from_str(&value)
@@ -89,21 +84,20 @@ impl EgressSink for HttpSink {
             CredentialAction::Header(name) => {
                 let name = HeaderName::from_bytes(name.as_bytes())
                     .map_err(|err| Error::Egress(format!("invalid header name: {err}")))?;
-                pending.headers.insert(name, header_value(plain.to_owned())?);
+                pending
+                    .headers
+                    .insert(name, header_value(plain.to_owned())?);
             }
             CredentialAction::BasicAuth { user } => {
-                let encoded = base64::engine::general_purpose::STANDARD
-                    .encode(format!("{user}:{plain}"));
+                let encoded =
+                    base64::engine::general_purpose::STANDARD.encode(format!("{user}:{plain}"));
                 pending.headers.insert(
                     reqwest::header::AUTHORIZATION,
                     header_value(format!("Basic {encoded}"))?,
                 );
             }
             CredentialAction::QueryParam(name) => {
-                pending
-                    .url
-                    .query_pairs_mut()
-                    .append_pair(name, plain);
+                pending.url.query_pairs_mut().append_pair(name, plain);
             }
             CredentialAction::BodyField(field) => {
                 let raw = pending.body.take().unwrap_or_else(|| b"{}".to_vec());
@@ -112,10 +106,7 @@ impl EgressSink for HttpSink {
                 let object = value
                     .as_object_mut()
                     .ok_or_else(|| Error::Egress("body must be a JSON object".into()))?;
-                object.insert(
-                    field.clone(),
-                    serde_json::Value::String(plain.to_owned()),
-                );
+                object.insert(field.clone(), serde_json::Value::String(plain.to_owned()));
                 pending.body = Some(serde_json::to_vec(&value)?);
             }
         }
