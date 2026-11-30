@@ -1880,7 +1880,7 @@ dependencies = [
 
 [[package]]
 name = "secall"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "secall-backends",
@@ -1893,7 +1893,7 @@ dependencies = [
 
 [[package]]
 name = "secall-backends"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "hex",
@@ -1907,7 +1907,7 @@ dependencies = [
 
 [[package]]
 name = "secall-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -1920,7 +1920,7 @@ dependencies = [
 
 [[package]]
 name = "secall-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -1939,7 +1939,7 @@ dependencies = [
 
 [[package]]
 name = "secall-mcp"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "axum",
