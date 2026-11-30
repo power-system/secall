@@ -1,0 +1,7 @@
+/target
+**/*.rs.bk
+*.cred
+*.json.tmp
+.env
+.env.*
+.DS_Store
