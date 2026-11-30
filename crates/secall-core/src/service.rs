@@ -84,11 +84,12 @@ impl SecallService {
         let rotation_due = meta.rotation.every_days.is_some_and(|days| {
             now.saturating_sub(meta.created_at) >= i64::from(days) * 86_400
         });
+        let initialized = !meta.fingerprint.is_empty();
         Ok(HealthReport {
             id: meta.id.as_str().to_owned(),
             backend: meta.backend,
             fingerprint: meta.fingerprint,
-            initialized: !meta.fingerprint.is_empty(),
+            initialized,
             rotation_due,
             expired,
             last_used_at: meta.last_used_at,

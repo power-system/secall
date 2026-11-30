@@ -120,10 +120,16 @@ impl Paths {
 fn default_data_dir() -> Result<PathBuf> {
     #[cfg(windows)]
     {
-        Ok(PathBuf::from(std::env::var("LOCALAPPDATA")?).join("secall"))
+        Ok(PathBuf::from(
+            std::env::var("LOCALAPPDATA").map_err(|e| crate::Error::Io(std::io::Error::other(e)))?,
+        )
+        .join("secall"))
     }
     #[cfg(not(windows))]
     {
-        Ok(PathBuf::from(std::env::var("HOME")?).join(".local/share/secall"))
+        Ok(PathBuf::from(
+            std::env::var("HOME").map_err(|e| crate::Error::Io(std::io::Error::other(e)))?,
+        )
+        .join(".local/share/secall"))
     }
 }

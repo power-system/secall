@@ -83,6 +83,10 @@ impl MetaIndex {
         Ok(self.read_guard()?.len())
     }
 
+    pub fn is_empty(&self) -> Result<bool> {
+        Ok(self.read_guard()?.is_empty())
+    }
+
     pub fn rotation_due(&self) -> Result<Vec<String>> {
         let guard = self.read_guard()?;
         let now = now_ts();
@@ -122,7 +126,7 @@ impl MetaIndex {
 
     fn read_guard(&self) -> Result<std::sync::RwLockReadGuard<'_, BTreeMap<String, SecretMeta>>> {
         self.entries
-            .lock()
+            .read()
             .map_err(|_| Error::Io(std::io::Error::other("index read lock poisoned")))
     }
 

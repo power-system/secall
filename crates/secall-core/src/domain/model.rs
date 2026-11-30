@@ -87,8 +87,9 @@ pub struct SecretRef {
 }
 
 #[non_exhaustive]
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub enum SecretKind {
+    #[default]
     ApiKey,
     Login { username_hint: String },
     SshKey,
@@ -97,29 +98,18 @@ pub enum SecretKind {
     Generic,
 }
 
-impl Default for SecretKind {
-    fn default() -> Self {
-        Self::ApiKey
-    }
-}
-
 /// One credential action. NOT "one HTTP request": Browser form filling,
 /// WebAuthn assertions and SSH-agent signing are actions too (ADR-001).
 #[non_exhaustive]
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub enum CredentialAction {
+    #[default]
     Bearer,
     Header(String),
     BasicAuth { user: String },
     QueryParam(String),
     /// Default-rejected by policy unless explicitly configured.
     BodyField(String),
-}
-
-impl Default for CredentialAction {
-    fn default() -> Self {
-        Self::Bearer
-    }
 }
 
 impl CredentialAction {

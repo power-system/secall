@@ -3,9 +3,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::model::{CallToolResult, Content};
+use rmcp::model::{CallToolResult, ContentBlock};
+use rmcp::schemars;
 use rmcp::schemars::JsonSchema;
 use rmcp::{tool, tool_router, ErrorData as McpError, ServiceExt};
 use serde::{Deserialize, Serialize};
@@ -102,15 +102,11 @@ pub struct RegisterArgs {
 #[derive(Clone)]
 pub struct SecallServer {
     service: Arc<SecallService>,
-    tool_router: ToolRouter<Self>,
 }
 
 impl SecallServer {
     pub fn new(service: Arc<SecallService>) -> Self {
-        Self {
-            service,
-            tool_router: Self::tool_router(),
-        }
+        Self { service }
     }
 }
 
@@ -120,7 +116,7 @@ fn to_mcp<E: std::fmt::Display>(err: E) -> McpError {
 
 fn json_ok<T: Serialize>(value: &T) -> Result<CallToolResult, McpError> {
     let text = serde_json::to_string(value).map_err(to_mcp)?;
-    Ok(CallToolResult::success(vec![Content::text(text)]))
+    Ok(CallToolResult::success(vec![ContentBlock::text(text)]))
 }
 
 fn parse_id(raw: String) -> Result<SecretId, McpError> {
