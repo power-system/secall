@@ -6,73 +6,41 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 authors.workspace = true
-description = "Zero-plaintext secret broker for AI agents: no read tool, only call."
+description = "AI Gateway"
 readme = "README.md"
-keywords = ["mcp", "secrets", "ai-agents", "credential", "keyring"]
-categories = ["command-line-utilities", "cryptography"]
-default-run = "secall"
+keywords = ["ai-gateway"]
 
-[[bin]]
-name = "secall"
-path = "src/main.rs"
+# [[bin]]
+# name = "secall"
+# path = "src/main.rs"
 
 [workspace]
 members = ["crates/*"]
 resolver = "3"
 
 [workspace.package]
-version = "0.1.2"
+version = "0.2.0"
 edition = "2024"
-rust-version = "1.100.1"
+rust-version = "1.100"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/power-system/secall"
-authors = ["secall contributors"]
+authors = ["zjh"]
 
 [workspace.dependencies]
-anyhow = "1"
-async-trait = "0.1"
-axum = "0.8"
-base64 = "0.23"
-bitflags = "2"
-clap = { version = "4", features = ["derive"] }
-hex = "0.4"
-keyring = "4"
-rand = "0.10"
-reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
-rmcp = { version = "3", features = ["server", "macros", "schemars"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-sha2 = "0.11"
-thiserror = "2"
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "fs", "io-util", "io-std", "time", "sync"] }
-tracing = "0.1.44"
-tracing-subscriber = "0.3"
-url = "2"
-zeroize = "1"
+tokio = { version = "1.54.1", features = ["full"] }
+hyper = { version = "1.13.0", features = ["http1", "server"] }
+hyper-util = { version = "0.1.21", features = ["tokio"] }
+http-body-util = "0.1.5"
+bytes = "1.12.2"
 
-# Internal crates: path AND version are both mandatory for `cargo publish`.
-secall-core = { path = "crates/secall-core", version = "0.1.0" }
-secall-backends = { path = "crates/secall-backends", version = "0.1.0" }
-secall-mcp = { path = "crates/secall-mcp", version = "0.1.0" }
-secall-cli = { path = "crates/secall-cli", version = "0.1.0" }
+[dependencies]
+tokio = { workspace = true }
+secall-gateway = { path = "crates/secall-gateway" }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
 [workspace.lints.clippy]
 print_stdout = "deny"
-
-[dependencies]
-secall-core = { workspace = true }
-secall-backends = { workspace = true }
-secall-cli = { workspace = true }
-tokio = { workspace = true }
-anyhow = { workspace = true }
-tracing = { workspace = true }
-tracing-subscriber = { workspace = true }
-
-[features]
-default = []
-http = ["secall-cli/http"]
 
 [lints]
 workspace = true
