@@ -65,6 +65,9 @@ secall doctor
 secall mcp
 ```
 
+Full installation steps, manual-testing recipes, troubleshooting, and a
+flag-by-flag command reference live in [`docs/USAGE.md`](docs/USAGE.md).
+
 MCP client configuration (stdio, no socket is opened):
 
 ```json

@@ -42,7 +42,7 @@ pub async fn serve_http(service: Arc<SecallService>, addr: SocketAddr) -> anyhow
 
     let mcp = StreamableHttpService::new(
         factory,
-        LocalSessionManager::default(),
+        Arc::new(LocalSessionManager::default()),
         StreamableHttpServerConfig::default(),
     );
 
